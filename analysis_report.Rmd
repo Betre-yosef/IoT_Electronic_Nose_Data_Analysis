@@ -1,0 +1,138 @@
+---
+title: "IoT Electronic Nose Data Analysis"
+author: "Betre and Dagnachewu"
+date: "2026-12-07"
+output: 
+  html_document:
+    toc: true
+    toc_depth: 3
+    number_sections: true
+---
+
+
+
+
+# 1. Introduction
+
+This project analyzes an IoT Electronic Nose dataset. The purpose is to explore meat types, packaging methods, environmental conditions, sensor readings, and meat spoilage measurements.
+
+The analysis focuses on descriptive statistics and data visualization.
+
+# 2. Data Preparation
+
+The original dataset was cleaned before visualization. The cleaning process included:
+
+- Removing exact duplicate records.
+- Standardizing categorical variables.
+- Handling invalid sensor readings.
+- Inspecting missing values.
+- Checking numerical variables.
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(
+  echo = TRUE,
+  warning = FALSE,
+  message = FALSE
+)
+
+library(tidyverse)
+
+source("scripts/02_clean.R")
+```
+
+# 3. Dataset Overview
+
+```{r}
+dim(clean)
+```
+
+```{r}
+glimpse(clean)
+```
+
+# 4. Descriptive Analysis
+
+## 4.1 Meat Type Distribution
+
+```{r}
+clean |>
+  filter(!is.na(Meat_Type)) |>
+  count(Meat_Type) |>
+  mutate(Percentage = round(n / sum(n) * 100, 1))
+```
+
+## 4.2 Packaging Distribution
+
+```{r}
+clean |>
+  filter(!is.na(Packaging)) |>
+  count(Packaging) |>
+  mutate(Percentage = round(n / sum(n) * 100, 1))
+```
+
+## 4.3 Spoilage Class Distribution
+
+```{r}
+clean |>
+  filter(!is.na(Target_Spoilage_Class)) |>
+  count(Target_Spoilage_Class) |>
+  mutate(Percentage = round(n / sum(n) * 100, 1))
+```
+
+# 5. Data Visualization
+
+## 5.1 Meat Type Distribution
+
+```{r, echo=FALSE, out.width="85%"}
+knitr::include_graphics("output/plots/meat_type_distribution.png")
+```
+
+## 5.2 Packaging Distribution
+
+```{r, echo=FALSE, out.width="85%"}
+knitr::include_graphics("output/plots/packaging_distribution.png")
+```
+
+## 5.3 Spoilage Class Distribution
+
+```{r, echo=FALSE, out.width="85%"}
+knitr::include_graphics("output/plots/spoilage_class_distribution.png")
+```
+
+## 5.4 Temperature Distribution
+
+```{r, echo=FALSE, out.width="85%"}
+knitr::include_graphics("output/plots/temperature_distribution.png")
+```
+
+## 5.5 Humidity Distribution
+
+```{r, echo=FALSE, out.width="85%"}
+knitr::include_graphics("output/plots/humidity_distribution.png")
+```
+
+## 5.6 Sensor Comparison
+
+```{r, echo=FALSE, out.width="90%"}
+knitr::include_graphics("output/plots/sensor_comparison.png")
+```
+
+## 5.7 TVC Distribution
+
+```{r, echo=FALSE, out.width="85%"}
+knitr::include_graphics("output/plots/tvc_distribution.png")
+```
+
+## 5.8 Elapsed Time Distribution
+
+```{r, echo=FALSE, out.width="85%"}
+knitr::include_graphics("output/plots/elapsed_time_distribution.png")
+```
+
+# 6. Conclusion
+
+This project used descriptive data analysis to examine the IoT Electronic Nose dataset.
+
+The analysis explored the distribution of meat types, packaging methods, spoilage classes, environmental measurements, sensor readings, TVC values, and elapsed time.
+
+The visualizations and summary statistics provide an overview of the dataset and help identify patterns that can be investigated further.
