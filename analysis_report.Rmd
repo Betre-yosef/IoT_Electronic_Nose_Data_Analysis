@@ -9,8 +9,9 @@ output:
     number_sections: true
 ---
 
-
-
+```{css, echo=FALSE}
+img { display: block; margin: 0 auto; }
+```
 
 # 1. Introduction
 
@@ -37,10 +38,23 @@ knitr::opts_chunk$set(
 
 library(tidyverse)
 
+# Run the cleaning script. It creates the table called "clean".
 source("scripts/02_clean.R")
+
+# Show a saved plot. If the file is missing, print a clear message
+# instead of stopping the report.
+show_plot <- function(file) {
+  if (file.exists(file)) {
+    knitr::include_graphics(file)
+  } else {
+    knitr::asis_output(paste0("**Plot not found: ", file, "**"))
+  }
+}
 ```
 
 # 3. Dataset Overview
+
+The cleaned dataset has `r format(nrow(clean), big.mark = ",")` rows and `r ncol(clean)` columns.
 
 ```{r}
 dim(clean)
@@ -84,55 +98,85 @@ clean |>
 ## 5.1 Meat Type Distribution
 
 ```{r, echo=FALSE, out.width="85%"}
-knitr::include_graphics("output/plots/meat_type_distribution.png")
+show_plot("output/plots/meat_type_distribution.png")
 ```
 
 ## 5.2 Packaging Distribution
 
 ```{r, echo=FALSE, out.width="85%"}
-knitr::include_graphics("output/plots/packaging_distribution.png")
+show_plot("output/plots/packaging_distribution.png")
 ```
 
 ## 5.3 Spoilage Class Distribution
 
 ```{r, echo=FALSE, out.width="85%"}
-knitr::include_graphics("output/plots/spoilage_class_distribution.png")
+show_plot("output/plots/spoilage_class_distribution.png")
 ```
 
 ## 5.4 Temperature Distribution
 
 ```{r, echo=FALSE, out.width="85%"}
-knitr::include_graphics("output/plots/temperature_distribution.png")
+show_plot("output/plots/temperature_distribution.png")
 ```
 
 ## 5.5 Humidity Distribution
 
 ```{r, echo=FALSE, out.width="85%"}
-knitr::include_graphics("output/plots/humidity_distribution.png")
+show_plot("output/plots/humidity_distribution.png")
 ```
 
 ## 5.6 Sensor Comparison
 
 ```{r, echo=FALSE, out.width="90%"}
-knitr::include_graphics("output/plots/sensor_comparison.png")
+show_plot("output/plots/sensor_comparison.png")
 ```
 
 ## 5.7 TVC Distribution
 
 ```{r, echo=FALSE, out.width="85%"}
-knitr::include_graphics("output/plots/tvc_distribution.png")
+show_plot("output/plots/tvc_distribution.png")
 ```
 
 ## 5.8 Elapsed Time Distribution
 
 ```{r, echo=FALSE, out.width="85%"}
-knitr::include_graphics("output/plots/elapsed_time_distribution.png")
+show_plot("output/plots/elapsed_time_distribution.png")
 ```
 
-# 6. Conclusion
+# 6. Relationships Between Variables
+
+The plots in section 5 each look at one variable alone. The two plots below compare variables with each other.
+
+## 6.1 TVC Over Time
+
+**Question: does the bacterial count (TVC) go up the longer the meat is stored?**
+
+```{r, echo=FALSE, out.width="85%"}
+show_plot("output/plots/tvc_vs_time.png")
+```
+
+Each dot is one reading, and the blue line shows the average trend. The line climbs from about 3.5 at the start to about 8 at the end, so TVC tends to rise with storage time. The dots are spread widely, so time alone does not decide the TVC value.
+
+The plot uses the `r format(sum(!is.na(clean$Target_TVC_log10)), big.mark = ",")` rows that have a TVC value. The `r format(sum(is.na(clean$Target_TVC_log10)), big.mark = ",")` rows without one are left out.
+
+## 6.2 Sensor Readings by Spoilage Class
+
+**Question: do the six sensors read differently for fresh, acceptable and spoiled meat?**
+
+```{r, echo=FALSE, out.width="95%"}
+show_plot("output/plots/sensors_by_class.png")
+```
+
+Each small panel is one sensor, and the line inside each box is the median reading. In all six sensors the median is lowest for Fresh and highest for Spoiled, so the readings rise as the meat spoils.
+
+The plot uses the `r format(sum(!is.na(clean$Target_Spoilage_Class)), big.mark = ",")` rows that have a spoilage class. The `r format(sum(is.na(clean$Target_Spoilage_Class)), big.mark = ",")` rows without one are left out.
+
+# 7. Conclusion
 
 This project used descriptive data analysis to examine the IoT Electronic Nose dataset.
 
 The analysis explored the distribution of meat types, packaging methods, spoilage classes, environmental measurements, sensor readings, TVC values, and elapsed time.
+
+The two relationship plots show that TVC tends to rise with storage time and that all six sensors read higher for spoiled meat than for fresh meat. These are descriptive patterns only.
 
 The visualizations and summary statistics provide an overview of the dataset and help identify patterns that can be investigated further.
