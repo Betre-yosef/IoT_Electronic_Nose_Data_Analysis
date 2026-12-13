@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+    <div id="lb"><img alt=""></div>
+   
+</head>
+<body>
+    <header>
+       <h1>IOT Electronics Nose Dashboard</h1> 
+    </header>
+    <nav id="tabs">
+        <button class="on" data-tab="overview">Overview</button>
+        <button data-tab="dist">Distribution</button>
+        <button data-tab="env">Enviroment &amp; sensors</button>
+        <button data-tab="rel">Relationships</button>
+        <button data-tab="cols">Data columns</button>
+    </nav>
+    <main> 
+        <section class="tab on" data-tab="overview"><p>Overview content goes here.</p></section>
+        <section class="tab" data-tab="dist"><p>Distribution content goes here.</p></section>
+        <section class="tab" data-tab="env"><p>Environment & sensors content goes here.</p></section>
+        <section class="tab" data-tab="rel"><p>Relationships content goes here.</p></section>
+        <section class="tab" data-tab="cols"><p>Data columns content goes here.</p></section>
+    </main>
+    <section class="tab on" id="overview">
+      <div class="grid kpis">
+        <div class="card kpi"><b>150,000</b><span>Rows (after cleaning)</span></div>
+        <div class="card kpi"><b>16</b><span>Columns</span></div>
+        <div class="card kpi"><b>Beef 40.3%</b><span>Most common meat type</span></div>
+        <div class="card kpi"><b>Aerobic 49.5%</b><span>Most common packaging</span></div>
+        <div class="card kpi"><b>Fresh 53.2%</b><span>Largest spoilage class</span></div>
+      </div>
+      <div class="grid two">
+        <div class="card">
+          <h2>Introduction</h2>
+          <p class="sub">Purpose</p>
+          <p>This project analyzes an IoT Electronic Nose dataset to explore meat types, packaging methods, environmental conditions, sensor readings and spoilage measurements. It focuses on descriptive statistics and visualization.</p>
+        </div>
+        <div class="card">
+          <h2>Data preparation</h2>
+          <p class="sub">Cleaning steps</p>
+          <ul>
+            <li>Removed exact duplicate records</li>
+            <li>Standardized categorical variables</li>
+            <li>Handled invalid sensor readings</li>
+            <li>Inspected missing values</li>
+            <li>Checked numerical variables</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h2>Conclusion</h2>
+          <p class="sub">Summary</p>
+          <p>The visualizations and summary statistics give an overview of the dataset and help identify patterns that can be investigated further. TVC tends to rise with storage time, and all six sensors read higher for spoiled meat than for fresh meat. These are descriptive patterns only.</p>
+        </div>
+      </div>
+    </section>
+        <section class="tab" id="dist">
+      <p class="sub">Hover or click a category to see its count. Switch between bars and donut.</p>
+      <div class="grid two" id="charts"></div>
+    </section>
+        <section class="tab" id="env">
+      <p class="sub">Click any chart to enlarge it.</p>
+      <div class="grid two">
+        <div class="card">
+          <figure>
+            <img src="output/plots/temperature_distribution.png" alt="Temperature distribution">
+            <figcaption>Temperature distribution</figcaption>
+          </figure>
+          <p class="desc">Shows how cold the meat was kept. The typical temperature is 7.1 °C. Half of all readings are between 4.6 °C and 10 °C.</p>
+        </div>
+        <div class="card">
+          <figure>
+            <img src="output/plots/humidity_distribution.png" alt="Humidity distribution">
+            <figcaption>Humidity distribution</figcaption>
+          </figure>
+          <p class="desc">Shows how humid the air was. The typical humidity is 80.9%. Half of all readings are between 72.6% and 85.5%.</p>
+        </div>
+        <div class="card">
+          <figure>
+            <img src="output/plots/sensor_comparison.png" alt="Sensor comparison">
+            <figcaption>Sensor comparison</figcaption>
+          </figure>
+          <p class="desc">Compares the six sensors. A higher number means a stronger signal. MQ3 reads highest (311) and MQ8 reads lowest (165).</p>
+        </div>
+        <div class="card">
+          <figure>
+            <img src="output/plots/tvc_distribution.png" alt="TVC distribution">
+            <figcaption>TVC distribution</figcaption>
+          </figure>
+          <p class="desc">Shows how many bacteria the meat had (TVC). Each step up of 1 means ten times more bacteria. The typical value is 5.25, and values run from 0.53 to 10.62.</p>
+        </div>
+        <div class="card">
+          <figure>
+            <img src="output/plots/elapsed_time_distribution.png" alt="Elapsed time distribution">
+            <figcaption>Elapsed time distribution</figcaption>
+          </figure>
+          <p class="desc">Shows how long the meat had been stored, in hours. The typical time is 167 hours, and readings run from 0 to 431 hours.</p>
+        </div>
+      </div>
+    </section>
+        <section class="tab" id="rel">
+      <p class="sub">Two plots that compare variables with each other. Click a chart to enlarge it.</p>
+      <div class="grid two">
+        <div class="card">
+          <figure>
+            <img src="output/plots/tvc_vs_time.png" alt="TVC over time">
+            <figcaption>TVC over time</figcaption>
+          </figure>
+          <p class="q">Does the bacterial count (TVC) go up the longer the meat is stored?</p>
+          <p>Shows bacteria (TVC) growing as storage time passes. Each dot is one reading, and the blue line is the average. The average rises from about 3.5 in the first day to about 7.9 after 300 hours. The dots are spread out, so time is not the only factor.</p>
+          <p class="sub">Uses 148,888 rows with a TVC value; 1,112 rows without one are left out.</p>
+        </div>
+        <div class="card">
+          <figure>
+            <img src="output/plots/sensors_by_class.png" alt="Sensor readings by spoilage class">
+            <figcaption>Sensor readings by spoilage class</figcaption>
+          </figure>
+          <p class="q">Do the six sensors read differently for fresh, acceptable and spoiled meat?</p>
+          <p>Shows how the sensors react as meat spoils. Each panel is one sensor. In all six, readings rise from Fresh to Acceptable to Spoiled. Example: MQ2 goes from 168 to 434 to 931.</p>
+          <p class="sub">Uses 148,888 rows with a spoilage class; 1,112 rows without one are left out.</p>
+        </div>
+      </div>
+    </section>
+        <section class="tab" id="cols">
+      <div class="card">
+        <div class="tools">
+          <input id="q" placeholder="Search columns…">
+          <select id="ty">
+            <option value="">All types</option>
+            <option>dttm</option>
+            <option>dbl</option>
+            <option>chr</option>
+            <option>fct</option>
+          </select>
+        </div>
+        <div class="wrap">
+          <table>
+            <thead><tr><th>#</th><th>Column</th><th>Type</th><th>Example values</th></tr></thead>
+            <tbody id="rows"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+     <script src="script.js"></script>
+</body>
