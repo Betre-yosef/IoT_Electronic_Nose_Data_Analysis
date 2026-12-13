@@ -1,4 +1,6 @@
-problems,raw
-Duplicated rows,830
-"Impossible quantity like 999,-999,-0",884
-Missing values,34573
+problem,count
+Duplicate rows,830
+Temperature codes,448
+Humidity outside 0-100,436
+Sensor codes,1328
+Missing cells,34573

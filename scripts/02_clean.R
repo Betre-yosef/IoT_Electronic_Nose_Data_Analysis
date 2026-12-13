@@ -54,4 +54,7 @@ sum(clean$Elapsed_Time_Hours < 0 , na.rm = TRUE)
 sum(clean$Elapsed_Time_Hours == 0 , na.rm = TRUE)
 sum(is.na(clean$Item_ID))
 sum(duplicated(clean$Item_ID))
+stopifnot(!any(duplicated(clean[c("Item_ID", "Elapsed_Time_Hours")])))
 
+dir.create("data/processed", recursive = TRUE, showWarnings = FALSE)
+write_csv(clean, "data/processed/iot_nose_clean.csv")

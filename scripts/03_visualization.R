@@ -188,4 +188,39 @@ ggsave(
   height = 5,
   dpi = 300
 )
+p9 <- ggplot(clean, aes(x = Elapsed_Time_Hours, y = Target_TVC_log10)) +
+  geom_point(alpha = 0.05, na.rm = TRUE) +
+  geom_smooth(na.rm = TRUE) +
+  labs(
+    title = "TVC rises with storage time",
+    x = "Elapsed time (hours)",
+    y = "TVC (log10)",
+    caption = "n = 148,888 rows with TVC; 1,112 rows without TVC left out"
+  ) +
+  theme_minimal()
+ggsave("output/plots/tvc_vs_time.png", p9, width = 8, height = 5, dpi = 300)
+p10 <- clean |>
+  filter(!is.na(Target_Spoilage_Class)) |>
+  select(Target_Spoilage_Class, starts_with("Sensor_")) |>
+  pivot_longer(-Target_Spoilage_Class, names_to = "Sensor", values_to = "Reading") |>
+  ggplot(aes(x = Target_Spoilage_Class, y = Reading)) +
+  geom_boxplot(fill = "grey80", outlier.alpha = 0.2, na.rm = TRUE) +
+  facet_wrap(~ Sensor, scales = "free_y") +
+  labs(
+    title = "Sensor readings by spoilage class",
+    x = "Spoilage class",
+    y = "ADC reading"
+  ) +
+  theme_minimal()
 
+print(p10)
+ggsave("output/plots/sensors_by_class.png", p11, width = 10, height = 6, dpi = 300)
+data.frame(
+  variable = c("Ambient_Temp_C", "Ambient_Humidity_Pct", "Target_TVC_log10"),
+  plotted  = c(sum(!is.na(clean$Ambient_Temp_C)),
+               sum(!is.na(clean$Ambient_Humidity_Pct)),
+               sum(!is.na(clean$Target_TVC_log10))),
+  left_out = c(sum(is.na(clean$Ambient_Temp_C)),
+               sum(is.na(clean$Ambient_Humidity_Pct)),
+               sum(is.na(clean$Target_TVC_log10)))
+)
