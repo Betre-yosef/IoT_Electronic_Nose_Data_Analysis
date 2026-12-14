@@ -4,7 +4,7 @@ Descriptive analysis in R of an IoT electronic nose dataset: meat types, packagi
 
 <p align="center">
   <a href="https://htmlpreview.github.io/?https://github.com/Betre-yosef/IoT_Electronic_Nose_Data_Analysis/blob/main/index.html">
-    <img src="images/dashboard.png" alt="IoT Electronic Nose dashboard" width="800">
+    <img src="image/dashboard.png" alt="IoT Electronic Nose dashboard" width="800">
   </a>
   <br>
   <em>Interactive dashboard built with HTML, CSS and JavaScript.
